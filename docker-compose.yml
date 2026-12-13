@@ -1,0 +1,20 @@
+services:
+  agentcockpit:
+    build: .
+    image: agentcockpit:latest
+    container_name: agentcockpit
+    ports:
+      - "127.0.0.1:4173:4173"   # keep it on localhost — the API can rewrite your working tree
+    environment:
+      - HOME=/home/node
+    volumes:
+      - ./:/workspace                                  # the repo to checkpoint (change to your project)
+      - ~/.claude:/home/node/.claude:ro                # Claude Code sessions
+      - ~/.claude.json:/home/node/.claude.json:ro      # Claude Code MCP config
+      - ~/.codex:/home/node/.codex:ro                  # Codex CLI sessions + config.toml
+      - ~/.cursor:/home/node/.cursor:ro                # Cursor MCP config / usage exports
+      - agentcockpit-data:/data
+    restart: unless-stopped
+
+volumes:
+  agentcockpit-data:
