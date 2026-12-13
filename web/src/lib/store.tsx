@@ -69,7 +69,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   // mode detection
   useEffect(() => {
     let cancelled = false;
-    const forceDemo = new URLSearchParams(location.search).has("demo");
+    // static hosts (GitHub Pages) have no daemon: skip the probe so the console stays clean
+    const forceDemo = new URLSearchParams(location.search).has("demo") || /\.github\.io$/.test(location.hostname);
     (async () => {
       let live = false;
       if (!forceDemo) {
