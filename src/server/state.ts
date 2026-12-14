@@ -7,7 +7,7 @@ import { detectAnomalies } from "../core/anomalies.js";
 import { auditSources } from "../core/mcp-audit.js";
 import { parseAny } from "../core/parsers.js";
 import { Pricing } from "../core/pricing.js";
-import { DEFAULT_BUDGET, type Alert, type BudgetConfig, type Checkpoint, type McpAuditReport, type Overview, type PriceRow, type Session } from "../core/types.js";
+import { DEFAULT_BUDGET, totalTokens, type Alert, type BudgetConfig, type Checkpoint, type McpAuditReport, type Overview, type PriceRow, type Session } from "../core/types.js";
 import { Discovery, type OllamaStatus } from "./discovery.js";
 import { GitCheckpoints } from "./git-checkpoints.js";
 import { readMcpSources } from "./mcp-audit.js";
@@ -159,6 +159,23 @@ export class Cockpit extends EventEmitter {
     return r;
   }
 
+  /** Models with tokens but no matching price row (e.g. newly released models). */
+  unpricedModels(sessions: Session[]): { model: string; tokens: number; sessions: number }[] {
+    const m = new Map<string, { model: string; tokens: number; sessions: number }>();
+    for (const s of sessions) {
+      const models = s.models?.length ? s.models : s.model ? [s.model] : [];
+      for (const name of models) {
+        if (!name || this.pricing.resolve(name)) continue;
+        const tok = totalTokens(s.tokens);
+        if (!tok) continue;
+        const e = m.get(name) ?? { model: name, tokens: 0, sessions: 0 };
+        e.tokens += tok; e.sessions++;
+        m.set(name, e);
+      }
+    }
+    return [...m.values()].sort((a, b) => b.tokens - a.tokens);
+  }
+
   async overview(): Promise<Overview> {
     const now = Date.now();
     const sessions = this.sessions();
@@ -175,6 +192,7 @@ export class Cockpit extends EventEmitter {
       mcp: this.mcp,
       pricing: this.pricing.list(),
       budget: this.config.budget,
+      unpricedModels: this.unpricedModels(sessions),
       ollama: this.ollama,
     };
   }

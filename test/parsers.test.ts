@@ -102,3 +102,13 @@ test("format sniffer routes files to the right parser", () => {
   // garbage lines are skipped, not fatal
   assert.equal(parseClaudeCode("{broken\n" + claudeFixture() + "\n}}}").toolCalls, 2);
 });
+
+test("unknown / newly released models resolve to no price row (so the UI can flag them)", () => {
+  const p = new Pricing();
+  assert.equal(p.resolve("gpt-6.3-astra"), undefined);
+  assert.equal(p.cost("gpt-6.3-astra", { input: 1_000_000 }), 0);
+  assert.ok(p.resolve("gpt-5"));
+  const custom = new Pricing([{ id: "gpt-6.3-astra", input: 2, output: 8, cacheRead: 0.2, cacheWrite: 0 }]);
+  assert.ok(custom.resolve("gpt-6.3-astra"));
+  assert.equal(custom.cost("gpt-6.3-astra", { input: 1_000_000 }), 2);
+});

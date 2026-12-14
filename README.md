@@ -52,6 +52,20 @@ node bin/agentcockpit.js            # opens http://127.0.0.1:4173
 docker compose up -d                # → http://127.0.0.1:4173
 ```
 
+### Check costs from the terminal first
+
+```bash
+node bin/agentcockpit.js status      # or: npx ... agentcockpit status
+```
+
+If a model in your logs has no price row (for example a newly released model), AgentCockpit counts its cost as $0 and now tells you: `agentcockpit status` prints an **Unpriced** line, and the dashboard shows an "Unpriced models" notice. Add the model's prices under **Budget & Reports**, or in `~/.agentcockpit/config.json`:
+
+```json
+{ "pricing": [{ "id": "gpt-6.3-astra", "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }] }
+```
+
+Fill in the real USD-per-1M-token prices from your provider. Price rows match by id prefix, so `gpt-6.3-astra` also covers dated variants that start with it.
+
 Run it from inside the repo your agents are working on (or pass `--repo <path>`). No account, no cloud, no telemetry — everything stays on your machine.
 
 ## 🧭 Features

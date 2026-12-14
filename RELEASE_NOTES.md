@@ -1,3 +1,7 @@
+## Unreleased
+
+- Warn about unpriced models. Models with no matching price row were silently costed at $0 (for example current Codex models such as `gpt-6.3-astra`). `agentcockpit status` now prints an "Unpriced" line, the dashboard shows a notice, and `/api/overview` includes `unpricedModels`. Add prices in Budget & Reports or `~/.agentcockpit/config.json`.
+
 ## AgentCockpit v1.0.0 — mission control for AI coding agents 🚀
 
 See every agent, every token, every dollar — live. Roll back any agent mess in one click. Audit every MCP server you run.

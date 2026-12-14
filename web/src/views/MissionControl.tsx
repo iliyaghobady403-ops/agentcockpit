@@ -46,6 +46,14 @@ export function MissionControl({ go }: { go: (v: View) => void }) {
         </div>
       )}
 
+      {!!o.unpricedModels?.length && (
+        <div role="status" className="mb-3 border-l-2 border-amber-400/70 bg-ink-900/60 px-3 py-2 text-xs text-zinc-300">
+          <span className="font-medium text-amber-300">Unpriced models:</span>{" "}
+          {o.unpricedModels.map((u) => u.model + " (" + tok(u.tokens) + " tok)").join(", ")}
+          <span className="text-zinc-500">. No price row matches, so their cost is counted as $0. Add prices in Budget &amp; Reports.</span>
+        </div>
+      )}
+
       {/* KPI row */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Kpi label="Active agents" icon="cpu" value={String(active.length)} sub={o.sessions.length + " sessions today"}>

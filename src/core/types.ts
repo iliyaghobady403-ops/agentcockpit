@@ -176,6 +176,8 @@ export interface Overview {
   mcp: McpAuditReport;
   pricing: PriceRow[];
   budget: BudgetConfig;
+  /** Models seen in sessions that match no price row, so their cost shows as $0. */
+  unpricedModels?: { model: string; tokens: number; sessions: number }[];
   ollama: { up: boolean; models: { name: string; sizeVram: number; expiresAt?: string }[] };
 }
 

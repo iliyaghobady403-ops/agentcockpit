@@ -170,6 +170,11 @@ async function main(argv = process.argv.slice(2)) {
       console.log("  " + dim("Today's spend   ") + bold(money(today.usd)) + dim(" of " + money(o.budget.dailyUsd) + " · " + fmtTok(today.tokens) + " tokens"));
       console.log("  " + dim("Checkpoints     ") + bold(String(o.checkpoints.length)) + (o.repo.isGit ? "" : dim(" (not a git repo)")));
       console.log("  " + dim("MCP health      ") + bold(o.mcp.grade) + dim(" " + o.mcp.score + "/100 · " + o.mcp.servers.length + " servers"));
+      if (o.unpricedModels?.length) {
+        const names = o.unpricedModels.map((u) => u.model + " (" + fmtTok(u.tokens) + " tok)").join(", ");
+        console.log("  " + yellow("! Unpriced      ") + names);
+        console.log("    " + dim("No price row matches these models, so their cost is counted as $0. Add prices in Budget & Reports or ~/.agentcockpit/config.json."));
+      }
       console.log("  " + dim("Ollama          ") + (o.ollama.up ? green("up") + dim(" · " + o.ollama.models.length + " loaded") : dim("not running")));
       console.log("");
       for (const s of o.sessions.slice(0, 12)) {
