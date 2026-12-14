@@ -57,7 +57,7 @@ export function App() {
           <Logo />
           <div>
             <div className="text-[13.5px] font-semibold tracking-tight text-zinc-100">AgentCockpit</div>
-            <div className="font-mono text-[10px] text-zinc-500">v{overview?.version ?? "1.0.0"} · mission control</div>
+            <div className="font-mono text-[10px] text-zinc-500">v{overview?.version ?? "1.0.1"} · mission control</div>
           </div>
         </div>
         <button onClick={() => setPalette(true)} className="mx-3 mb-3 flex items-center gap-2 rounded-md border border-white/[0.08] bg-ink-950/70 px-2.5 py-1.5 text-left text-xs text-zinc-500 hover:border-white/15">
@@ -146,7 +146,7 @@ export function App() {
 
       <Modal open={about} onClose={() => setAbout(false)} title="About AgentCockpit">
         <div className="space-y-3 text-sm leading-relaxed text-zinc-400">
-          <div className="flex items-center gap-3"><Logo /><div><div className="font-semibold text-zinc-100">AgentCockpit v{overview?.version ?? "1.0.0"}</div><div className="text-xs">Mission control for AI coding agents</div></div></div>
+          <div className="flex items-center gap-3"><Logo /><div><div className="font-semibold text-zinc-100">AgentCockpit v{overview?.version ?? "1.0.1"}</div><div className="text-xs">Mission control for AI coding agents</div></div></div>
           <p>Live cost &amp; token telemetry, runaway-loop alerts, non-destructive Git time-travel and an MCP security firewall for Claude Code, Codex CLI, Cursor, Aider and Ollama. Local-first — zero telemetry, zero runtime dependencies.</p>
           <div className="rounded-lg border border-cyan-400/20 bg-cyan-400/[0.05] p-3 text-[13px]">Created by <a className="font-semibold text-cyan-300 hover:underline" href="https://t.me/qyyur" target="_blank" rel="noreferrer">@qyyur</a> · Telegram <a className="text-cyan-300 hover:underline" href="https://t.me/qyyur" target="_blank" rel="noreferrer">t.me/qyyur</a></div>
           <div className="flex gap-2"><a className="btn" href={REPO} target="_blank" rel="noreferrer"><Icon name="github" className="h-3.5 w-3.5" />GitHub</a><a className="btn" href={REPO + "/issues"} target="_blank" rel="noreferrer">Report an issue</a></div>

@@ -40,7 +40,7 @@ test("cli: status --json with an isolated HOME, help and version", () => {
   assert.equal(s.repo.isGit, true);
   assert.ok(Array.isArray(s.sessions));
   assert.match(run(["--help"]), /@qyyur/);
-  assert.equal(run(["--version"]).trim(), "1.0.0");
+  assert.equal(run(["--version"]).trim(), JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version);
 });
 
 test("cli: bad --repo / --dir paths and unknown commands fail loudly", () => {
