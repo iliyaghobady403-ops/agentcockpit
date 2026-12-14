@@ -24,7 +24,7 @@ export function Sessions() {
   const agents = [...new Set(o.sessions.map((s) => s.agent))];
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
       <div className="space-y-3">
         <Card bodyClass="p-3 space-y-2.5">
           <div className="relative"><Icon name="search" className="absolute left-2.5 top-2 h-3.5 w-3.5 text-zinc-600" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter sessions, models, projects…" className="input w-full pl-8" /></div>
@@ -85,7 +85,7 @@ function SessionDetail({ s }: { s: Session }) {
         </div>
       </Card>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
         <Card title="Token composition" icon="layers" right={<span className="font-mono text-[11px] text-zinc-500">cache hit {pct(cacheHit)}</span>}>
           <div className="flex h-3 w-full overflow-hidden rounded-full bg-white/[0.05]">
             {COMP.map((c) => { const v = s.tokens[c.key]; return v > 0 ? <div key={c.key} title={c.label + ": " + tok(v)} style={{ width: (v / Math.max(1, total)) * 100 + "%", background: c.color }} className="h-full transition-[width] duration-700 first:rounded-l-full last:rounded-r-full" /> : null; })}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,4 +41,17 @@ test("cli: status --json with an isolated HOME, help and version", () => {
   assert.ok(Array.isArray(s.sessions));
   assert.match(run(["--help"]), /@qyyur/);
   assert.equal(run(["--version"]).trim(), "1.0.0");
+});
+
+test("cli: bad --repo / --dir paths and unknown commands fail loudly", () => {
+  const go = (args: string[]) => spawnSync(process.execPath, ["--import", "tsx", cli, ...args], { encoding: "utf8", env: { ...process.env, NO_COLOR: "1" } });
+  const r1 = go(["checkpoints", "--repo", "/definitely/not/here"]);
+  assert.equal(r1.status, 1);
+  assert.match(r1.stderr, /--repo is not a directory/);
+  const r2 = go(["audit-mcp", "--dir", "/definitely/not/here"]);
+  assert.equal(r2.status, 1);
+  assert.match(r2.stderr, /--dir is not a directory/);
+  const r3 = go(["frobnicate"]);
+  assert.equal(r3.status, 1);
+  assert.match(r3.stderr, /Unknown command: frobnicate/);
 });

@@ -105,10 +105,38 @@ test("format sniffer routes files to the right parser", () => {
 
 test("unknown / newly released models resolve to no price row (so the UI can flag them)", () => {
   const p = new Pricing();
-  assert.equal(p.resolve("gpt-6.3-astra"), undefined);
-  assert.equal(p.cost("gpt-6.3-astra", { input: 1_000_000 }), 0);
+  assert.equal(p.resolve("gpt-7-nova-preview"), undefined);
+  assert.equal(p.cost("gpt-7-nova-preview", { input: 1_000_000 }), 0);
   assert.ok(p.resolve("gpt-5"));
-  const custom = new Pricing([{ id: "gpt-6.3-astra", input: 2, output: 8, cacheRead: 0.2, cacheWrite: 0 }]);
-  assert.ok(custom.resolve("gpt-6.3-astra"));
-  assert.equal(custom.cost("gpt-6.3-astra", { input: 1_000_000 }), 2);
+  const custom = new Pricing([{ id: "gpt-7-nova-preview", input: 2, output: 8, cacheRead: 0.2, cacheWrite: 0 }]);
+  assert.ok(custom.resolve("gpt-7-nova-preview"));
+  assert.equal(custom.cost("gpt-7-nova-preview", { input: 1_000_000 }), 2);
+});
+
+test("Dec 2026 model lineup resolves to current list prices", () => {
+  const p = new Pricing();
+  const cases: [string, string, number][] = [
+    ["gpt-6.3-astra", "gpt-6.3-astra", 8],
+    ["openai/gpt-6.2-sol", "gpt-6.2-sol", 2],
+    ["gpt-6.1-terra", "gpt-6.1-terra", 1],
+    ["gpt-6-luna", "gpt-6-luna", 0.1],
+    ["claude-opus-5-5", "claude-opus-5-5", 4],
+    ["claude-opus-4-7-20260301", "claude-opus-5", 5],
+    ["claude-sonnet-5-5", "claude-sonnet-5-5", 2],
+    ["claude-sonnet-4-6", "claude-sonnet-4-6", 3],
+    ["claude-sonnet-4-5-20250929", "claude-sonnet-4", 3],
+    ["claude-fable-5-2", "claude-fable-5-2", 8],
+    ["claude-haiku-5-5", "claude-haiku-5-5", 0.1],
+    ["gemini-4-carbon", "gemini-4-carbon", 4],
+    ["gemini-4-argon", "gemini-4-carbon", 4],
+    ["gemini-3.1-pro-preview", "gemini-3-pro", 2],
+  ];
+  for (const [model, id, input] of cases) {
+    const row = p.resolve(model);
+    assert.equal(row?.id, id, model);
+    assert.equal(row?.input, input, model);
+  }
+  assert.equal(p.contextWindow("gpt-6.3-astra"), 1_050_000);
+  // 1M input + 100k output on GPT-6.3 Astra = $8 + $4
+  assert.equal(p.cost("gpt-6.3-astra", { input: 1_000_000, output: 100_000 }), 12);
 });

@@ -240,7 +240,7 @@ export class DemoSim {
   overview(now = Date.now()): Overview {
     const sessions = this.sessions();
     return {
-      mode: "demo", version: "1.0.0", generatedAt: now,
+      mode: "demo", version: "1.0.1", generatedAt: now,
       repo: { path: "~/code/api-gateway", isGit: true, branch: "feat/oauth-pkce", name: "api-gateway" },
       sessions: sessions.map((s) => slimSession(s, 120)),
       alerts: detectAnomalies(sessions, this.budget, now),

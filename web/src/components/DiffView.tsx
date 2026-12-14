@@ -1,3 +1,4 @@
+import type { JSX as ReactJSX } from "react";
 import { useMemo, useState } from "react";
 
 type Line = { kind: "add" | "del" | "ctx" | "hunk" | "meta"; text: string; oldNo?: number; newNo?: number };
@@ -32,7 +33,7 @@ export function parseUnified(diff: string): FileDiff[] {
 const KW = /\b(import|export|from|const|let|var|function|return|if|else|for|while|await|async|new|class|interface|type|def|class|throw|try|catch|CREATE|TABLE|INDEX|ON|WHERE|NOT|NULL|DEFAULT|PRIMARY|KEY|REFERENCES|CHECK|true|false|null|undefined|None|True|False)\b/g;
 
 function highlight(text: string) {
-  const parts: (string | JSX.Element)[] = [];
+  const parts: (string | ReactJSX.Element)[] = [];
   const re = /("[^"]*"|'[^']*'|\/\/.*$|#.*$|--.*$|\b\d+(?:\.\d+)?\b)/g;
   let last = 0; let m: RegExpExecArray | null; let k = 0;
   while ((m = re.exec(text))) {
@@ -46,7 +47,7 @@ function highlight(text: string) {
   return parts;
 }
 function kw(s: string, k: number) {
-  const out: (string | JSX.Element)[] = [];
+  const out: (string | ReactJSX.Element)[] = [];
   let last = 0; let m: RegExpExecArray | null; let i = 0;
   KW.lastIndex = 0;
   while ((m = KW.exec(s))) { if (m.index > last) out.push(s.slice(last, m.index)); out.push(<span key={k + "-" + i++} className="text-violet-300">{m[0]}</span>); last = m.index + m[0].length; }

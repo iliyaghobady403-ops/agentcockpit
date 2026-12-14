@@ -1,6 +1,6 @@
 {
   "name": "agentcockpit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Mission control for AI coding agents — live cost & token telemetry, runaway-loop alerts, one-click Git time-travel rollback and an MCP security firewall for Claude Code, Codex, Cursor, Aider and Ollama. Local-first, zero runtime dependencies.",
   "type": "module",
   "bin": {
@@ -60,18 +60,18 @@
     "url": "https://github.com/iliyaghobady403-ops/agentcockpit/issues"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
-    "@types/react": "^18.3.32",
-    "@types/react-dom": "^18.3.7",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "autoprefixer": "^10.7.1",
     "playwright-core": "^1.66.0",
     "postcss": "^8.5.35",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwindcss": "^3.4.19",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3",
-    "vite": "^6.4.6"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
   }
 }

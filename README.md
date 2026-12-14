@@ -41,7 +41,7 @@ You now run **three to five AI agents a day**. Claude Code is refactoring auth i
 
 ```bash
 # from the latest release tarball (fast, no build step)
-npx -y --package=https://github.com/iliyaghobady403-ops/agentcockpit/releases/download/v1.0.0/agentcockpit-1.0.0.tgz agentcockpit
+npx -y --package=https://github.com/iliyaghobady403-ops/agentcockpit/releases/download/v1.0.1/agentcockpit-1.0.1.tgz agentcockpit
 
 # or from source
 git clone https://github.com/iliyaghobady403-ops/agentcockpit && cd agentcockpit
@@ -61,10 +61,10 @@ node bin/agentcockpit.js status      # or: npx ... agentcockpit status
 If a model in your logs has no price row (for example a newly released model), AgentCockpit counts its cost as $0 and now tells you: `agentcockpit status` prints an **Unpriced** line, and the dashboard shows an "Unpriced models" notice. Add the model's prices under **Budget & Reports**, or in `~/.agentcockpit/config.json`:
 
 ```json
-{ "pricing": [{ "id": "gpt-6.3-astra", "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }] }
+{ "pricing": [{ "id": "my-org-finetune", "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }] }
 ```
 
-Fill in the real USD-per-1M-token prices from your provider. Price rows match by id prefix, so `gpt-6.3-astra` also covers dated variants that start with it.
+Fill in the real USD-per-1M-token prices from your provider. Price rows match by id prefix, so `my-org-finetune` also covers dated variants that start with it. The built-in table was checked against the OpenAI, Anthropic and Google pricing pages on 2026-12-15 (GPT-6.x, Claude 5.x and 4.6-4.8, Gemini 4 and 3.x are included).
 
 Run it from inside the repo your agents are working on (or pass `--repo <path>`). No account, no cloud, no telemetry — everything stays on your machine.
 
@@ -90,7 +90,7 @@ Run it from inside the repo your agents are working on (or pass `--repo <path>`)
 Only changed files are re-parsed (mtime + size cache), so the 4-second live refresh stays cheap even with months of history.
 
 ### 2. Pricing & Runaway-Loop Detector
-- Per-1M-token price table for **Claude Opus 4.5 / 4.1 / Sonnet 4.5 / Haiku 4.5, GPT-5 (+mini/nano/Codex), o3, o4-mini, GPT-4.1, GPT-4o, Gemini 3 Pro / 2.5 Pro / Flash, DeepSeek V3.2, Ollama = $0** — every row editable from the UI or `PUT /api/budget`.
+- Per-1M-token price table (checked 2026-12-15) for **GPT-6.3 Astra / 6.2 Sol / 6.1 Terra / 6 Luna, Claude Fable & Mythos 5.x, Opus 5.5 / 5 / 4.x, Sonnet 5.5 / 5 / 4.x, Haiku 5.5 / 4.5, Gemini 4 Carbon / Neon / Hydrogen and 3.x, GPT-5 family, o3, o4-mini, GPT-4.1, GPT-4o, DeepSeek V3.2, Ollama = $0** — every row editable from the UI or `PUT /api/budget`.
 - **Loop alert** when the same tool call (normalized, so changing IDs don't hide it) repeats ≥ 3× — critical when the repeats are failing.
 - **Context saturation** at ≥ 80% (critical at 95%) of the model's window.
 - **Burn-rate** USD/hour over the trailing 10 minutes, **daily** and **per-session** budget caps.
@@ -195,7 +195,7 @@ The **same analysis core** powers the daemon and the browser, which is why the [
 ## 🧪 Development
 ```bash
 npm install
-npm test              # 32 tests: real git repos in /tmp, parsers, cost math, loops, MCP rules, HTTP + WebSocket E2E, CLI
+npm test              # 35 tests: real git repos in /tmp, parsers, cost math, loops, MCP rules, HTTP + WebSocket E2E, CLI
 npm run dev           # Vite UI on :5173 (proxies /api + /ws to a daemon on :4173)
 npm run build         # tsc → dist/, vite → dist/public
 npm run screenshots   # headless Chromium screenshots + demo GIF

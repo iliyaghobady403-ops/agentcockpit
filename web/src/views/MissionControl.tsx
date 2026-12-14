@@ -32,12 +32,12 @@ export function MissionControl({ go }: { go: (v: View) => void }) {
           {alerts.map((a) => (
             <div key={a.id} className={"flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3 " + SEV[a.severity].ring + " " + SEV[a.severity].bg}>
               <span className={"rounded-lg border p-1.5 " + SEV[a.severity].ring + " " + SEV[a.severity].text}><Icon name={a.kind === "loop" ? "refresh" : a.kind === "context" ? "gauge" : a.kind === "burn-rate" ? "flame" : "wallet"} className="h-4 w-4" /></span>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-[13rem] flex-1">
                 <div className="flex flex-wrap items-center gap-2"><SevBadge sev={a.severity} /><span className="text-[13px] font-semibold text-zinc-100">{a.title}</span>{a.agent && <AgentBadge agent={a.agent} compact />}</div>
                 <div className="mt-0.5 truncate font-mono text-[11px] text-zinc-400">{a.detail}</div>
                 <div className="mt-0.5 text-[11px] text-zinc-500">↳ {a.suggestion}</div>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {a.sessionId && <button className="btn" onClick={() => { setFocus({ sessionId: a.sessionId }); go("sessions"); }}>Inspect</button>}
                 {(a.kind === "loop" || a.kind === "context") && latestCp && <button className="btn-danger" onClick={() => jumpRollback(a.ts)}><Icon name="undo" className="h-3.5 w-3.5" />Jump to rollback</button>}
               </div>
@@ -73,7 +73,7 @@ export function MissionControl({ go }: { go: (v: View) => void }) {
         </Kpi>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
         <Card title="Cost & token burn · last 6h" icon="flame" right={<Segmented value={metric} onChange={setMetric} options={[{ value: "usd", label: "USD" }, { value: "tokens", label: "Tokens" }]} />}>
           <BurnChart o={o} metric={metric} />
         </Card>
@@ -82,7 +82,7 @@ export function MissionControl({ go }: { go: (v: View) => void }) {
         </Card>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
         <Card title="Agent roster" icon="cpu" right={<button className="text-[11px] text-zinc-500 hover:text-zinc-200" onClick={() => go("sessions")}>All sessions →</button>} bodyClass="grid gap-3 p-3 sm:grid-cols-2 2xl:grid-cols-3">
           {o.sessions.slice(0, 6).map((s) => <AgentCard key={s.id} s={s} onClick={() => { setFocus({ sessionId: s.id }); go("sessions"); }} />)}
         </Card>

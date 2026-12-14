@@ -32,7 +32,7 @@ export function McpFirewall() {
           <button className="btn ml-auto" onClick={() => setCustom(null)}>Back to {mode === "live" ? "local configs" : "demo configs"}</button>
         </div>
       )}
-      <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
         <Card bodyClass="p-5 flex flex-col items-center">
           <Ring score={r.score} grade={r.grade} color={color} />
           <div className="mt-3 text-center text-[12px] text-zinc-400">{r.servers.length} servers · {r.sources.length} config files · {r.rulesChecked} rules</div>
@@ -68,7 +68,7 @@ export function McpFirewall() {
         </Card>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_420px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1fr)_420px]">
         <Card title={"Security findings · " + findings.length} icon="alert" right={filter !== "all" ? <button className="text-[11px] text-zinc-400 hover:text-zinc-100" onClick={() => setFilter("all")}>clear filter ✕</button> : undefined} bodyClass="p-0">
           <ul className="divide-y divide-white/[0.05]">
             {findings.map((f) => (

@@ -33,7 +33,7 @@ export function Budget() {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
         <Card title="Budget caps & alert thresholds" icon="wallet" right={<div className="flex gap-2">{dirty && <button className="btn" onClick={() => setDraft(o.budget)}>Reset</button>}<button className="btn-primary" disabled={!dirty} onClick={async () => { await updateBudget(draft); toast({ kind: "ok", title: "Budget saved", body: o.mode === "live" ? "Written to ~/.agentcockpit/config.json" : "Applied to the simulation" }); }}><Icon name="check" className="h-3.5 w-3.5" />Save</button></div>}>
           <div className="grid gap-5 md:grid-cols-2">
             {FIELDS.map((f) => (

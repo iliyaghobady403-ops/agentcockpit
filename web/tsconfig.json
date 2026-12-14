@@ -10,7 +10,6 @@
     "noEmit": true,
     "allowImportingTsExtensions": false,
     "types": ["vite/client"],
-    "baseUrl": ".",
     "paths": { "@core/*": ["../src/core/*"] }
   },
   "include": ["src", "../src/core"]

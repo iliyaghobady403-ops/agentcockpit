@@ -42,7 +42,7 @@ export function TimeTravel() {
         <button className="btn-primary" onClick={() => { setLabel(""); setSnapOpen(true); }}><Icon name="camera" className="h-3.5 w-3.5" />Snapshot now</button>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[380px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[380px_minmax(0,1fr)]">
         <Card title={"Timeline · " + cps.length + " checkpoints"} icon="git" bodyClass="p-2">
           {!cps.length && <Empty icon="camera" title="No checkpoints yet" body="Take your first snapshot before letting an agent loose." />}
           <ol className="relative max-h-[640px] overflow-y-auto pl-2">

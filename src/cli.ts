@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { AGENT_LABEL, totalTokens, type McpAuditReport, type Severity } from "./core/types.js";
 import { spendSince, startOfDay } from "./core/anomalies.js";
@@ -113,6 +114,9 @@ async function main(argv = process.argv.slice(2)) {
   if (a.flags.help || cmd === "help") { console.log(HELP); return; }
   const repo = resolve(String(a.flags.repo ?? process.cwd()));
   const json = a.flags.json === true;
+  const isDir = (p: string) => existsSync(p) && statSync(p).isDirectory();
+  if (a.flags.repo !== undefined && !isDir(repo)) throw new Error("--repo is not a directory: " + repo);
+  if (typeof a.flags.dir === "string" && !isDir(resolve(a.flags.dir))) throw new Error("--dir is not a directory: " + resolve(a.flags.dir));
   switch (cmd) {
     case "start": case "serve": case "ui": return cmdStart(a);
     case "checkpoint": case "snapshot": {
@@ -187,6 +191,7 @@ async function main(argv = process.argv.slice(2)) {
       return;
     }
     default:
+      console.error(red("✗ ") + "Unknown command: " + cmd);
       console.log(HELP);
       process.exitCode = 1;
   }
